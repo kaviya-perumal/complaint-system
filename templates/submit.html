@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Submit a Complaint</h2>
+<p>
+  <a href="/student/my-complaints">My Complaints</a> |
+  <a href="/logout">Logout</a>
+</p>
+<form method="POST">
+  <p>
+    <select name="category" required>
+      <option value="">Select category</option>
+      {% for c in categories %}
+        <option value="{{ c }}">{{ c }}</option>
+      {% endfor %}
+    </select>
+  </p>
+  <p><textarea name="description" rows="5" cols="40"
+     placeholder="Describe your complaint (min 10 characters)" required></textarea></p>
+  <button type="submit">Submit</button>
+</form>
+{% endblock %}

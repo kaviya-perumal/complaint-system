@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Complaints</h2>
+<p>
+  <a href="/student/submit">Submit New Complaint</a> |
+  <a href="/logout">Logout</a>
+</p>
+{% if complaints %}
+<table border="1" cellpadding="6">
+  <tr>
+    <th>Date</th>
+    <th>Category</th>
+    <th>Description</th>
+    <th>Status</th>
+  </tr>
+  {% for c in complaints %}
+  <tr>
+    <td>{{ c.created_at.strftime('%d-%m-%Y') }}</td>
+    <td>{{ c.category }}</td>
+    <td>{{ c.description }}</td>
+    <td>{{ c.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>You have not submitted any complaints yet.</p>
+{% endif %}
+{% endblock %}
