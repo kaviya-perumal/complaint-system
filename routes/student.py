@@ -6,7 +6,7 @@ from models.complaint import create_complaint, get_complaints_by_user
 student_bp = Blueprint("student", __name__, url_prefix="/student")
 
 CATEGORIES = ["Academic", "Hostel", "Transport", "Canteen",
-              "Infrastructure", "Other"]
+              "Infrastructure", "Library", "Other"]
 
 @student_bp.route("/")
 @role_required("student")
