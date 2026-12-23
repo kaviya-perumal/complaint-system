@@ -83,3 +83,12 @@ table form {
     color: #000;
     opacity: 0.4;
 }
+body { margin: 0; padding: 0; max-width: none; background: #f8f9fc; }
+.sidebar { position: fixed; top: 0; bottom: 0; left: 0; width: 180px; padding: 20px; background: #3a3b45; color: #fff; }
+.sidebar h3 { color: #fff; }
+.sidebar a { display: block; color: #fff; padding: 10px 0; text-decoration: none; }
+.main { padding: 20px 30px; }
+.with-side { margin-left: 220px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th { background: #5a5c69; color: #fff; }
+th, td { border: 1px solid #e3e6f0; padding: 10px; text-align: left; }
