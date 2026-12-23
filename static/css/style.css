@@ -79,3 +79,7 @@ table form {
   display: flex;
   gap: 6px;
 }
+::placeholder {
+    color: #000;
+    opacity: 0.4;
+}
