@@ -10,16 +10,19 @@
   {% set area = request.path.split('/')[1] %}
   {% if area in ['student', 'admin'] %}
   <div class="sidebar">
-    <h3>College Complaints</h3>
-    {% if area == 'student' %}
-      <a href="/student/submit">Submit Complaint</a>
-      <a href="/student/my-complaints">My Complaints</a>
-    {% else %}
-      <a href="{{ request.path }}">Dashboard</a>
-    {% endif %}
-    <a href="/logout">Sign Out</a>
-  </div>
+  <h3>👥 College Complaints</h3>
+  <small>COMPLAINTS</small>
+  {% if area == 'student' %}
+    <a href="/student/submit">📝 Submit Complaint</a>
+    <a href="/student/my-complaints">📄 My Complaints</a>
+    <a href="/student/report">Report</a>
+  {% else %}
+    <a href="{{ request.path }}">📊 Dashboard</a>
   {% endif %}
+  <small>ACCOUNT</small>
+  <a href="/logout">🚪 Sign Out</a>
+</div>
+    {% endif %}
   <div class="{{ 'main with-side' if area in ['student', 'admin'] else 'main' }}">
     {% with messages = get_flashed_messages() %}
       {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}

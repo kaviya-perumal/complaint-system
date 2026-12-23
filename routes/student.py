@@ -35,3 +35,9 @@ def submit():
 def my_complaints():
     items = get_complaints_by_user(session["user_id"])
     return render_template("my_complaints.html", complaints=items)
+
+@student_bp.route("/report")
+@role_required("student")
+def report():
+    items = list(get_complaints_by_user(session["user_id"]))
+    return render_template("report.html", complaints=items)

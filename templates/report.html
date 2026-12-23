@@ -1,0 +1,18 @@
+{% extends "base.html"%}
+{% block content %}
+<h2>My Report</h2>
+<div style="display:flex; gap:15px; margin-bottom:20px;">
+    {% for label,color in [("Total","#4e73df"),("Pending","#f6c23e"),("In Progress","#36b9cc"),("Resolved","#1cc88a")]%}
+<div style="flex:1;background:#fff; padding:15px; border-left:5px solid {{ color }};">
+    {{ label }}
+    <h2>{{ complaints|length if label == "Total" else complaints|selectattr("status","equalto",label)|list|length }}</h2>
+</div>
+{% endfor %}
+</div>
+<table>
+    <tr><th>Category</th><th>Description</th><th>Status</th></tr>
+    {% for c in complaints %}
+    <tr><td>{{ c.category }}</td><td>{{ c.description }}</td><td>{{ c.status }}</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
