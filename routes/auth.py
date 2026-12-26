@@ -43,7 +43,7 @@ def login():
             session["role"] = user["role"]
             return redirect(url_for("index"))
         flash("Invalid email or password.")
-    return render_template("login.html")
+    return render_template("login.html",error=True)
 
 @auth_bp.route("/logout")
 def logout():
