@@ -109,10 +109,10 @@ body.login, body.register {
   padding: 60px !important;
 }
 
-.auth-box input,
+..auth-box input,
 .auth-box select {
-  width: 100% !important;
+  width: 75% !important;
   box-sizing: border-box;
-  padding: 16px !important;
-  font-size: 17px !important;
+  padding: 10px !important;
+  font-size: 15px !important;
 }
