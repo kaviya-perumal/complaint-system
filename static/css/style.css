@@ -136,5 +136,6 @@ body.login, body.register {
 .auth-box button {
   width: auto !important;
   margin: 0 !important;
-  padding: 8px 20px !important;
+  padding: 4px 12px !important;
+  font-size: 13px !important;
 }
