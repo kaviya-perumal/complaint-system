@@ -2,8 +2,11 @@
 {% block content %}
 <h2>Login</h2>
 <form method="POST">
-  <p><input name="email" type="email" placeholder="Email" required></p>
-  <p><input name="password" type="password" placeholder="Password" {% if error %}style="border: 2px solid red;"{% endif %} required></p>
+  <p><input name="email" type="email" placeholder="Email" value="{{ request.form.get('email', '') }}" {% if email_error %}style="border: 2px solid red;"{% endif %} required></p>
+<p><input name="password" type="password" placeholder="Password" {% if password_error %}style="border: 2px solid red;"{% endif %} required></p>
+{% if email_error or password_error %}
+<p><a href="/forgot-password">Forgot password?</a></p>
+{% endif %}
   <button type="submit">Login</button>
 </form>
 <p>New student? <a href="/register">Register</a></p>

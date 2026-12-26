@@ -43,9 +43,13 @@ def login():
             session["role"] = user["role"]
             return redirect(url_for("index"))
         flash("Invalid email or password.")
-    return render_template("login.html",error=True)
-
+    if user:
+    return render_template("login.html", password_error=True)
+return render_template("login.html", email_error=True)
 @auth_bp.route("/logout")
 def logout():
     session.clear()
     return redirect(url_for("auth.login"))
+@auth_bp.route("/forgot-password")
+def forgot_password():
+    return "Please contact the college admin to reset your password."
