@@ -4,9 +4,7 @@
 <form method="POST">
   <p><input name="email" type="email" placeholder="Email" value="{{ request.form.get('email', '') }}" {% if email_error %}style="border: 2px solid red;"{% endif %} required></p>
 <p><input name="password" type="password" placeholder="{% if password_error %}Invalid password{% else %}Password{% endif %}" {% if password_error %}style="border: 2px solid red;"{% endif %} required></p>
-{% if password_error or email_error %}
-<p><a href="/forgot-password">Forgot password?</a></p>
-{% endif %}
+<p><a href="/forgot-password" style="color: #0b66b3;">Forgot password?</a></p>
   <button type="submit">Login</button>
 </form>
 <p>New student? <a href="/register">Register</a></p>
