@@ -98,3 +98,6 @@ th, td { border: 1px solid #e3e6f0; padding: 10px; text-align: left; }
 body.login, body.register { background: #3a3b45; min-height: 100vh; }
 .login .main, .register .main { max-width: 360px; margin: 60px auto; text-align: center; color: #fff; }
 .login h1, .login h2, .register h1, .register h2, .login .main a, .register .main a { color: #fff; }
+body.login, body.register {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('bg.jpg') center / cover no-repeat fixed;
+}
