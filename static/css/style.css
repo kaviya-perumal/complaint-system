@@ -95,3 +95,6 @@ th, td { border: 1px solid #e3e6f0; padding: 10px; text-align: left; }
 .sidebar h3 { font-size: 16px; }
 .sidebar a { font-size: 14px; }
 .sidebar small { display: block; color: #aaa; border-top: 1px solid #666; margin-top: 10px; padding-top: 10px; }
+body.login, body.register { background: #3a3b45; min-height: 100vh; }
+.login .main, .register .main { max-width: 360px; margin: 60px auto; text-align: center; color: #fff; }
+.login h1, .login h2, .register h1, .register h2, .login .main a, .register .main a { color: #fff; }
