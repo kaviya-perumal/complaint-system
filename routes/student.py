@@ -21,8 +21,8 @@ def submit():
         description = request.form["description"].strip()
         if category not in CATEGORIES:
             flash("Please choose a valid category.")
-        elif len(description) < 10:
-            flash("Description must be at least 10 characters.")
+        elif len(description) == 0:
+            flash("Please describe your complaint.")
         else:
             create_complaint(session["user_id"], session["name"],
                              category, description)
