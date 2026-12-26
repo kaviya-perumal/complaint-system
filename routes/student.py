@@ -41,3 +41,17 @@ def my_complaints():
 def report():
     items = list(get_complaints_by_user(session["user_id"]))
     return render_template("report.html", complaints=items)
+
+@student_bp.route("/download")
+@role_required("student")
+def download():
+    import csv, io
+    out = io.StringIO()
+    writer = csv.writer(out)
+    writer.writerow(["Category", "Description", "Status"])
+    for c in get_complaints_by_user(session["user_id"]):
+        writer.writerow([c.get("category"), c.get("description"), c.get("status")])
+    return out.getvalue(), 200, {
+        "Content-Type": "text/csv",
+        "Content-Disposition": "attachment; filename=my_complaints.csv"
+    }
