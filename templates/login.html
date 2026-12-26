@@ -5,7 +5,7 @@
   <p><input name="email" type="email" placeholder="Email" value="{{ request.form.get('email', '') }}" {% if email_error %}style="border: 2px solid red;"{% endif %} required></p>
 <p><input name="password" type="password" placeholder="{% if password_error %}Invalid password{% else %}Password{% endif %}" {% if password_error %}style="border: 2px solid red;"{% endif %} required></p>
 <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
-  <button type="submit">Register</button>
+  <button type="submit">Login</button>
   <a href="/forgot-password" style="color: #0b66b3; font-size: 12px;">Forgot password?</a>
 </div>
 </form>

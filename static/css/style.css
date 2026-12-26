@@ -103,10 +103,10 @@ body.login, body.register {
 }
 .auth-box {
   width: 90% !important;
-  max-width: 500px !important;
+  max-width: 700px !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding: 45px !important;
+  padding: 60px !important;
 }
 
 .auth-box input,
