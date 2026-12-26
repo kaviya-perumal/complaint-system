@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>Login</h2>
-<form method="POST">
+<form method="POST" class="auth-box">
   <p><input name="email" type="email" placeholder="Email" value="{{ request.form.get('email', '') }}" {% if email_error %}style="border: 2px solid red;"{% endif %} required></p>
 <p><input name="password" type="password" placeholder="{% if password_error %}Invalid password{% else %}Password{% endif %}" {% if password_error %}style="border: 2px solid red;"{% endif %} required></p>
-<p><a href="/forgot-password" style="color: #0b66b3;">Forgot password?</a></p>
-  <button type="submit">Login</button>
+<div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+  <button type="submit">Register</button>
+  <a href="/forgot-password" style="color: #0b66b3; font-size: 12px;">Forgot password?</a>
+</div>
 </form>
 <p>New student? <a href="/register">Register</a></p>
 {% endblock %}

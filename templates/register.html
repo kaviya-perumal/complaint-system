@@ -1,12 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>Student Registration</h2>
-<form method="POST">
+<form method="POST" class="auth-box">
   <p><input name="name" placeholder="Full name" required></p>
   <p><input name="email" type="email" placeholder="Email" required></p>
   <p><input name="password" type="password" placeholder="Password (min 6)" required></p>
-  <p><a href="/forgot-password" style="color: #0b66b3;">Forgot password?</a></p>
+ <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
   <button type="submit">Register</button>
+  <a href="/forgot-password" style="color: #0b66b3; font-size: 12px;">Forgot password?</a>
+</div>
 </form>
 <p>Already registered? <a href="/login">Login</a></p>
 {% endblock %}
