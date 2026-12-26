@@ -4,10 +4,10 @@
 <p><a href="/logout">Logout</a></p>
 
 <p>
-  <b class="count" data-s="">Total: {{ counts['Total'] }}</b> |
-  <b class="count" data-s="Pending">Pending: {{ counts['Pending'] }}</b> |
-  <b class="count" data-s="In Progress">In Progress: {{ counts['In Progress'] }}</b> |
-  <b class="count" data-s="Resolved">Resolved: {{ counts['Resolved'] }}</b>
+  <b>Total:</b> {{ counts['Total'] }} |
+  <b>Pending:</b> {{ counts['Pending'] }} |
+  <b>In Progress:</b> {{ counts['In Progress'] }} |
+  <b>Resolved:</b> {{ counts['Resolved'] }}
 </p>
 
 <form method="GET">
@@ -62,22 +62,4 @@
 {% else %}
 <p>No complaints found.</p>
 {% endif %}
-<style>
-  .count { cursor: pointer; }
-  .hit > td { animation: hit 0.4s 3; }
-  @keyframes hit { 50% { background-color: #ffe066; } }
-</style>
-<script>
-  document.querySelectorAll(".count").forEach(function (b) {
-    b.onclick = function () {
-      document.querySelectorAll("table tr").forEach(function (r) {
-        if (!r.querySelector("td")) return;
-        r.classList.remove("hit");
-        void r.offsetWidth;
-        const status = r.cells[4].textContent.trim();
-        if (!b.dataset.s || status === b.dataset.s) r.classList.add("hit");
-      });
-    };
-  });
-</script>
 {% endblock %}

@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>College Complaint System</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+  body { animation: fadein 0.6s; }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+</style>
 </head>
 <body class="{{ request.path.split('/')[1] }}">
   {% set area = request.path.split('/')[1] %}
