@@ -121,8 +121,8 @@ body.login, body.register {
   width: 100% !important;
   box-sizing: border-box;
   margin: 0 0 18px !important;
-  padding: 10px !important;
-  font-size: 16px !important;
+  padding: 5px 10px !important;
+  font-size: 14px !important;
   background: #fafafa !important;
   border: 1px solid #ddd !important;
   border-radius: 2px !important;
