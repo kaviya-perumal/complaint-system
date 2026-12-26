@@ -2,13 +2,13 @@
 {% block content %}
 <h2>Student Registration</h2>
 <form method="POST" class="auth-box">
-  <p><input name="name" placeholder="Full name" required></p>
-  <p><input name="email" type="email" placeholder="Email" required></p>
-  <p><input name="password" type="password" placeholder="Password (min 6)" required></p>
- <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
-  <button type="submit">Register</button>
-  <a href="/forgot-password" style="color: #0b66b3; font-size: 12px;">Forgot password?</a>
-</div>
+  <label>Full name</label>
+  <input name="name" required>
+  <label>Email</label>
+  <input name="email" type="email" required>
+  <label>Password (min 6)</label>
+  <input name="password" type="password" required>
+  <div class="auth-button"><button type="submit">Register</button></div>
 </form>
-<p>Already registered? <a href="/login">Login</a></p>
+<p><a href="/login">Login</a> | <a href="/forgot-password">Forgot password?</a></p>
 {% endblock %}
